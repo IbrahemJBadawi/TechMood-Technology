@@ -1,5 +1,5 @@
 # TechMood AutoPublisher
-Personal, non-commercial educational publishing dashboard. One automatic post each day during 08:00–08:59 Asia/Hebron using Vercel Hobby Cron (delivery is approximate). The authenticated scheduler generates, validates and sends to @IbrahemJBadawiTech without manual approval. A manually generated draft remains pending until the scheduled run or manual approval. Images disabled. Rejecting a draft does not regenerate it that day.
+Personal, non-commercial educational publishing dashboard. One automatic post each day during 08:00–08:59 Asia/Hebron using Vercel Hobby Cron (delivery is approximate). The authenticated scheduler generates, validates and sends to @IbrahemJBadawiBlog without manual approval. A manually generated draft remains pending until the scheduled run or manual approval. Images disabled. Rejecting a draft does not regenerate it that day.
 
 ## Configuration
 Create a Telegram bot via https://t.me/BotFather and grant it only Post Messages in the channel. Create a Gemini API key using an eligible free-tier project (no billing). Choose a supported free model; default gemini-3.1-flash-lite, override GEMINI_MODEL if retired or unavailable. No paid fallback.
