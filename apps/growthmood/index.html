@@ -91,7 +91,7 @@
   <div id="app" class="app-shell is-hidden">
     <div class="mobile-overlay" id="mobileOverlay"></div>
     <aside class="sidebar" id="sidebar">
-      <div class="side-brand"><span class="side-brand-icon"><img src="/app-icon.svg" alt="" width="41" height="41" loading="eager"></span><span dir="ltr">Growth<span>Mood</span><small>WORKSPACE</small></span></div>
+      <div class="side-brand"><span class="side-brand-icon"><img src="/app-icon.svg" alt="" width="41" height="41" loading="eager"></span><span dir="ltr">Growth<span>Mood</span><small>WORKSPACE</small></span><button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة"><span data-icon="x" aria-hidden="true"></span></button></div>
       <div class="workspace-switch"><span class="workspace-icon" data-icon="building-2" aria-hidden="true"></span><div><small>مساحة العمل الحالية</small><strong id="sidebarCenterName">أكاديمية الريادة</strong></div><span class="chevron" data-icon="chevron-down" aria-hidden="true"></span></div>
       <div class="side-group-label">مساحة العمل</div>
       <nav class="side-nav" id="sideNav" aria-label="أقسام لوحة التحكم"></nav>
@@ -109,7 +109,7 @@
       <button type="button" class="bottom-link" data-nav="courses"><span data-icon="book-open" aria-hidden="true"></span><span>الدورات</span></button>
       <button type="button" class="bottom-link" data-nav="trainees"><span data-icon="users" aria-hidden="true"></span><span>المتدربون</span></button>
       <button type="button" class="bottom-link" data-nav="attendance"><span data-icon="clipboard-check" aria-hidden="true"></span><span>الحضور</span></button>
-      <button type="button" class="bottom-link" id="bottomMore" aria-label="المزيد من الأقسام"><span data-icon="menu" aria-hidden="true"></span><span>المزيد</span></button>
+      <button type="button" class="bottom-link" id="bottomMore" aria-label="المزيد من الأقسام" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu" aria-hidden="true"></span><span>المزيد</span></button>
     </nav>
   </div>
   <div class="modal-backdrop is-hidden" id="modalBackdrop" role="presentation">

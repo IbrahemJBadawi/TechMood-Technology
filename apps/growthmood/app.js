@@ -68,22 +68,25 @@ function navRender(){
  var more=document.getElementById("bottomMore");
  if(more)more.classList.toggle("active",!["dashboard","courses","trainees","attendance"].includes(activePage));
 }
-function closeMenu(){document.getElementById("sidebar").classList.remove("open");document.getElementById("mobileOverlay").classList.remove("visible");document.getElementById("mobileMenu").setAttribute("aria-expanded","false")}
-function openApp(push){els.landing.classList.add("is-hidden");els.app.classList.remove("is-hidden");if(push!==false)history.replaceState(null,"","#demo");window.scrollTo(0,0);render()}
+function setMenu(open){var sidebar=document.getElementById("sidebar"),overlay=document.getElementById("mobileOverlay"),menu=document.getElementById("mobileMenu"),more=document.getElementById("bottomMore");var mobile=window.matchMedia("(max-width:900px)").matches;open=!!open&&mobile;sidebar.classList.toggle("open",open);overlay.classList.toggle("visible",open);document.body.classList.toggle("gm-drawer-open",open);menu.setAttribute("aria-expanded",String(open));more.setAttribute("aria-expanded",String(open));sidebar.inert=mobile&&!open;sidebar.setAttribute("aria-hidden",String(mobile&&!open));}
+function closeMenu(){setMenu(false)}
+function openApp(push){els.landing.classList.add("is-hidden");els.app.classList.remove("is-hidden");closeMenu();if(push!==false)history.replaceState(null,"","#demo");window.scrollTo(0,0);render()}
 function exitApp(){els.app.classList.add("is-hidden");els.landing.classList.remove("is-hidden");history.replaceState(null,"",location.pathname);closeMenu();window.scrollTo(0,0)}
 function navigate(page){if(!nav.some(function(n){return n[0]===page}))return;activePage=page;q="";navRender();document.getElementById("currentPageName").textContent=nav.find(function(n){return n[0]===page})[2];closeMenu();render();window.scrollTo(0,0)}
 function bind(){
  ["landingOpenTop","landingOpenHero","landingOpenSteps","landingOpenBottom"].forEach(function(id){document.getElementById(id).addEventListener("click",function(){openApp()})});
  document.querySelectorAll("[data-open-app]").forEach(function(n){n.addEventListener("click",function(){openApp()})});
  document.getElementById("exitApp").addEventListener("click",exitApp);
- document.getElementById("mobileMenu").addEventListener("click",function(){var isOpen=document.getElementById("sidebar").classList.toggle("open");document.getElementById("mobileOverlay").classList.toggle("visible",isOpen);this.setAttribute("aria-expanded",String(isOpen))});
+ document.getElementById("mobileMenu").addEventListener("click",function(){setMenu(!document.getElementById("sidebar").classList.contains("open"))});
+ document.getElementById("drawerClose").addEventListener("click",function(){closeMenu();document.getElementById("mobileMenu").focus()});
+ var mq=window.matchMedia("(max-width:900px)");if(mq.addEventListener)mq.addEventListener("change",closeMenu);else if(mq.addListener)mq.addListener(closeMenu);closeMenu();
  document.getElementById("mobileOverlay").addEventListener("click",closeMenu);
  document.getElementById("bottomMore").addEventListener("click",function(){document.getElementById("mobileMenu").click()});
  document.getElementById("demoInfo").addEventListener("click",function(){toast("هذه معاينة تفاعلية؛ تُحفظ البيانات داخل متصفحك فقط. لا تستخدم بيانات حقيقية.")});
  els.selector.addEventListener("change",function(e){var next=e.target.value;if(!state.centers.some(function(c){return c.id===next}))return;activeCenter=next;selectorRender();render();toast("تم الانتقال إلى بيانات "+center().name+" داخل هذه المعاينة فقط")});
  document.getElementById("closeModal").addEventListener("click",closeModal);
  els.modal.addEventListener("click",function(e){if(e.target===els.modal)closeModal()});
- document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(document.getElementById("sidebar").classList.contains("open")){closeMenu();document.getElementById("mobileMenu").focus()}else closeModal()}});
  document.body.addEventListener("click",onClick);
  document.body.addEventListener("input",function(e){if(e.target.id==="tableSearch"){q=e.target.value;filterRows()}});
  document.body.addEventListener("submit",submitForm);

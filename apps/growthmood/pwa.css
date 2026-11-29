@@ -5,3 +5,5 @@
 .techmood-pwa span{font-size:11px;color:#fff;background:#9a3412;border-radius:9px;padding:6px 9px;max-width:250px}
 @media(min-width:900px){.techmood-pwa{bottom:18px}}
 @media(max-width:360px){.techmood-pwa{left:7px;bottom:76px}.techmood-pwa button{font-size:11px;padding:7px 9px}}
+
+@media(max-width:900px){.app-shell:not(.is-hidden)~.techmood-pwa{bottom:calc(78px + env(safe-area-inset-bottom,0px));}body.gm-drawer-open .techmood-pwa{display:none;}}
