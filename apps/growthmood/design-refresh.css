@@ -154,7 +154,7 @@ svg { display: block; flex-shrink: 0; }
 .side-brand { padding: 0 9px 25px; gap: 11px; }
 .side-brand-icon { border-radius: 11px; width: 41px; height: 41px; display:grid;place-items:center; }
 .side-brand-icon svg { width: 25px; height: 25px; }
-.side-brand>span:last-child { font-size: 20px; }
+.side-brand>span:last-of-type { font-size: 20px; }
 .workspace-switch {
   padding: 13px 12px; margin-bottom: 26px; border-radius: 15px;
   background: rgba(255,255,255,.075); border:1px solid rgba(255,255,255,.1);
@@ -430,7 +430,7 @@ svg { display: block; flex-shrink: 0; }
 .brand-name span { color: var(--gm-blue); }
 .brand-mark { background:#fff!important; box-shadow:0 5px 17px #0641c71a; }
 .side-brand-icon { background:#fff; }
-.side-brand>span:last-child span { color:#79E5F7; }
+.side-brand>span:last-of-type span { color:#79E5F7; }
 .button-primary,.app-btn.primary { background:linear-gradient(112deg,#0641C7,#0867D5); color:#fff; border-color:#0641C7; }
 .button-primary:hover,.app-btn.primary:hover { background:#0535A8; }
 .button-dark { background:#081B43; color:#fff; }
