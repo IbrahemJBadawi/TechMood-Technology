@@ -6,20 +6,48 @@
   <meta name="theme-color" content="#081B43">
   <meta name="description" content="GrowthMood — منصة ذكية لإدارة مراكز التدريب والمعاهد والأكاديميات والمدربين المستقلين.">
   <title>GrowthMood | أدر تدريبك، ونمِّ أثره</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261129-mobile-v5">
+  <link rel="manifest" href="/manifest.webmanifest?v=20261129-mobile-v5">
+  <link rel="apple-touch-icon" href="/icon-192.png?v=20261129-mobile-v5">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="alternate icon" type="image/svg+xml" href="/app-icon.svg">
+  <link rel="alternate icon" type="image/svg+xml" href="/app-icon.svg?v=20261129-mobile-v5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/design-refresh.css">
-  <link rel="stylesheet" href="/pwa.css">
-  <script src="/icons.js" defer></script>
-  <script src="/app.js" defer></script>
-  <script src="/pwa.js" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261129-mobile-v5">
+  <link rel="stylesheet" href="/design-refresh.css?v=20261129-mobile-v5">
+  <link rel="stylesheet" href="/pwa.css?v=20261129-mobile-v5">
+  <script src="/icons.js?v=20261129-mobile-v5" defer></script>
+  <script src="/app.js?v=20261129-mobile-v5" defer></script>
+  <script src="/pwa.js?v=20261129-mobile-v5" defer></script>
+  <style id="gm-mobile-critical">
+    /* A fresh document must be usable even while an older worker is active. */
+    @media (max-width: 900px) {
+      html, body { width:100%; max-width:100%; min-width:0; overflow-x:hidden; }
+      #app.app-shell { display:block; width:100%; max-width:100%; min-width:0; }
+      #app.is-hidden { display:none!important; }
+      #app #appMainContent { margin:0!important; width:100%!important; max-width:100%!important; min-width:0!important; }
+      #app #sidebar { display:none!important; position:fixed; top:0; right:0; bottom:0; left:auto; width:min(320px,88vw); max-width:100%; transform:none!important; z-index:70; }
+      #app #sidebar.open { display:flex!important; }
+      #app #mobileOverlay { display:none!important; }
+      #app #mobileOverlay.visible { display:block!important; position:fixed; inset:0; z-index:69; opacity:1; pointer-events:auto; }
+      #app .app-header { width:100%; min-width:0; padding-inline:10px; gap:6px; }
+      #app .header-right, #app .header-left, #app .breadcrumb { min-width:0; }
+      #app .header-right { flex:1 1 0; }
+      #app .header-left { flex:0 1 auto; }
+      #app .breadcrumb>span, #app .app-demo-pill, #app .switch-center-label { display:none; }
+      #app .breadcrumb strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      #app #mobileMenu { display:inline-flex; flex:0 0 40px; }
+      #app #centerSelector { min-width:0; width:clamp(96px,30vw,165px); }
+      #app .page-body, #app #page { width:100%; min-width:0; max-width:100%; }
+      #app .panel-grid { grid-template-columns:minmax(0,1fr); }
+      #app .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #app .table-wrap { max-width:100%; overflow-x:auto; }
+      #app .bottom-nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); position:fixed; left:0; right:0; bottom:0; width:100%; max-width:100%; }
+      #app .bottom-link { min-width:0; }
+    }
+    @media(max-width:550px) { #app .header-avatar {display:none;} #app .page-body {padding-inline:12px;} }
+  </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">تخطَّ إلى المحتوى</a>
@@ -28,7 +56,7 @@
     <div class="announcement"><span class="live-dot"></span> GrowthMood من TechMood Technology <span class="announcement-sep">•</span> معاينة تفاعلية أولية</div>
     <header class="site-header container">
       <a class="brand" href="#top" aria-label="GrowthMood الصفحة الرئيسية">
-        <span class="brand-mark"><img src="/app-icon.svg" alt="" width="47" height="47" loading="eager"></span>
+        <span class="brand-mark"><img src="/app-icon.svg?v=20261129-mobile-v5" alt="" width="47" height="47" loading="eager"></span>
         <span class="brand-name" dir="ltr">Growth<span>Mood</span><small>by TechMood Technology</small></span>
       </a>
       <nav class="site-links" aria-label="القائمة الرئيسية">
@@ -86,12 +114,12 @@
       </section>
       <section class="closing-cta container"><span data-icon="sparkles" aria-hidden="true"></span><h2>مستقبل مركزك<br>يبدأ بتنظيم أفضل.</h2><p>استكشف كيف يمكن أن تبدو إدارة التدريب عندما تصبح كل التفاصيل في مكان واحد.</p><button class="button button-lime button-large" id="landingOpenBottom">استكشف GrowthMood ←</button></section>
     </main>
-    <footer class="site-footer container"><a class="brand" href="#top"><span class="brand-mark small-mark"><img src="/app-icon.svg" alt="" width="38" height="38" loading="lazy"></span><span class="brand-name" dir="ltr">Growth<span>Mood</span></span></a><p>منتج ضمن منظومة <strong>TechMood Technology</strong></p><span>© 2026 TechMood Technology</span></footer>
+    <footer class="site-footer container"><a class="brand" href="#top"><span class="brand-mark small-mark"><img src="/app-icon.svg?v=20261129-mobile-v5" alt="" width="38" height="38" loading="lazy"></span><span class="brand-name" dir="ltr">Growth<span>Mood</span></span></a><p>منتج ضمن منظومة <strong>TechMood Technology</strong></p><span>© 2026 TechMood Technology</span></footer>
   </div>
   <div id="app" class="app-shell is-hidden">
     <div class="mobile-overlay" id="mobileOverlay"></div>
     <aside class="sidebar" id="sidebar">
-      <div class="side-brand"><span class="side-brand-icon"><img src="/app-icon.svg" alt="" width="41" height="41" loading="eager"></span><span dir="ltr">Growth<span>Mood</span><small>WORKSPACE</small></span><button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة"><span data-icon="x" aria-hidden="true"></span></button></div>
+      <div class="side-brand"><span class="side-brand-icon"><img src="/app-icon.svg?v=20261129-mobile-v5" alt="" width="41" height="41" loading="eager"></span><span dir="ltr">Growth<span>Mood</span><small>WORKSPACE</small></span><button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة"><span data-icon="x" aria-hidden="true"></span></button></div>
       <div class="workspace-switch"><span class="workspace-icon" data-icon="building-2" aria-hidden="true"></span><div><small>مساحة العمل الحالية</small><strong id="sidebarCenterName">أكاديمية الريادة</strong></div><span class="chevron" data-icon="chevron-down" aria-hidden="true"></span></div>
       <div class="side-group-label">مساحة العمل</div>
       <nav class="side-nav" id="sideNav" aria-label="أقسام لوحة التحكم"></nav>

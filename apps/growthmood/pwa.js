@@ -71,8 +71,9 @@
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", async () => {
       try {
-        const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+        const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
         await registration.update();
+        document.addEventListener("visibilitychange", () => { if (!document.hidden && navigator.onLine) registration.update().catch(() => {}); });
       } catch {
         connectivity.hidden = false;
         connectivity.textContent = "تعذّر تفعيل التصفح دون إنترنت على هذا الجهاز";

@@ -532,3 +532,6 @@ body { width:100%; max-width:100%; min-width:0; }
   .session-card { flex-wrap:wrap; gap:10px; }
   .form-field input,.form-field select,.form-field textarea { min-width:0; max-width:100%; width:100%; }
 }
+
+/* Keep workspace layout isolated from the public landing page and older CSS. */
+@media(max-width:900px){#app #appMainContent{margin:0!important;width:100%!important;max-width:100%!important;}#app #sidebar:not(.open){display:none!important;}#app .bottom-nav{inset-inline:0;width:100%;max-width:100%;}#app .app-header{min-width:0;}#app .page-body{overflow-wrap:anywhere;}}
