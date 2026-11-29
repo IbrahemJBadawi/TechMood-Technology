@@ -11,6 +11,9 @@
     },
     "api/cron-winter.js": {
       "maxDuration": 60
+    },
+    "api/cron-catchup.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -36,6 +39,10 @@
     {
       "path": "/api/cron-winter",
       "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron-catchup",
+      "schedule": "0 10 * * *"
     }
   ]
 }
