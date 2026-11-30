@@ -1,6 +1,6 @@
 /* GrowthMood offline shell — network-first with versioned assets. */
-const CACHE_NAME = "growthmood-shell-20261129-mobile-v5";
-const VERSION = "20261129-mobile-v5";
+const CACHE_NAME = "growthmood-shell-20261130-learning-v6";
+const VERSION = "20261130-learning-v6";
 const STATIC = ["/app.js","/icons.js","/styles.css","/design-refresh.css","/app-icon.svg","/pwa.js","/pwa.css","/favicon.svg","/manifest.webmanifest","/icon-192.png","/icon-512.png"];
 const APP_FILE_PATHS = new Set(["/","/index.html",...STATIC]);
 const APP_FILES = ["/index.html", ...STATIC.map(path => path+"?v="+VERSION)];
