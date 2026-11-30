@@ -23,3 +23,11 @@ No competitor source code copied.
 4. Complete accessibility and mobile tests, performance/offline testing, backup and restoration; then pilot with real organizations.
 ## Verification
 Syntax checking is not browser end-to-end testing. Preview deployment does not constitute production readiness.
+
+## v0.5 Impact League
+- Reviewed MentorMood's actual League.tsx, StudentHero.tsx and architecture.md in IbrahemJBadawi/techmood: metric/window/scope filters, podium, user's rank outside top ten, streak derived from work, not visits.
+- ImpactMood adapts this to approved tasks and hours; points, streak, hours and tasks stay separate. Weeks start Monday, streak uses local calendar days and yesterday grace. Lifetime profile XP is separate from competitive work XP.
+- Infinite level progression after level 7, by 1500 XP increments. Weekly personal challenges carry no bonus points.
+- The 13 comparison participants are fictional, visibly marked, and computed for preview only; opt-out hides the local user's position. No real cross-account competition or quality ratings are enabled.
+- Next production requirements: dedicated database, immutable approval event timestamps, explicit opt-in to display an alias, authenticated tenant-scoped aggregates, distinct activity dates, verified reviewer ratings, and tests for ties and self-approval. No public raw volunteer records.
+- Local source tests: 10 checks for navigation, preview, demo label, scope, streak grace and deduplication, approved-only scoring, points, privacy, and infinite levels.
