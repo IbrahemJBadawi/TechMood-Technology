@@ -84,7 +84,7 @@ const $=sel=>document.querySelector(sel);
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed();if(!Array.isArray(db.initiatives)||!Array.isArray(db.organizations))db=seed()}catch{db=seed()}
 let ui={page:'home',filter:'الكل',query:'',modal:null};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{toast('تعذر حفظ التغييرات على هذا المتصفح')}};
-const dateNow=()=>new Date().toISOString().slice(0,10);
+const dateNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const displayDate=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('ar-PS',{day:'numeric',month:'short'})}catch{return e(d)}};
 const org=id=>db.organizations.find(o=>o.id===id);
 const initiative=id=>db.initiatives.find(i=>i.id===id);
@@ -117,7 +117,7 @@ function iconCount(i){return db.tasks.filter(t=>t.initiativeId===i.id&&t.status=
 function welcomeMessage(){const h=new Date().getHours();return h<12?'صباح العطاء':'مساء الخير'}
 function menu(){return [ ['home','🏠','الرئيسية'],['initiatives','🌱','المبادرات'],['tasks','✅','مهامي'],['teams','🤝','الفرق'],['impact','📊','الأثر'],['profile','👤','حسابي'],['organization','🏢','لوحة المؤسسة'],['calendar','📅','التقويم'],['resources','📚','الموارد'],['reports','📊','التقارير'],['about','🌍','عن المنصة'],['more','☰','المزيد'] ]}
 function navHtml(compact=false){const parts=compact?menu().filter(v=>['home','initiatives','tasks','impact','more'].includes(v[0])):menu();return parts.map(([page,icon,label])=>`<button class="nav-item ${ui.page===page?'active':''}" data-nav="${page}" aria-current="${ui.page===page?'page':'false'}"><span class="ico">${svgIcon(EMOJI_ICONS[icon]||'heart',21)}</span><span>${label}</span></button>`).join('')}
-function headerTitle(){const titles={home:'الرئيسية',initiatives:'استكشف المبادرات',tasks:'مهامي التطوعية',teams:'الفرق',impact:'قياس الأثر',profile:'ملفي التطوعي',organization:'لوحة المؤسسة',notifications:'الإشعارات'};return titles[ui.page]||'ImpactMood'}
+function headerTitle(){const titles={home:'الرئيسية',initiatives:'استكشف المبادرات',tasks:'مهامي التطوعية',teams:'الفرق',impact:'قياس الأثر',profile:'ملفي التطوعي',organization:'لوحة المؤسسة',notifications:'الإشعارات',calendar:'التقويم',resources:'مركز المعرفة',reports:'التقارير',about:'عن المنصة',more:'المزيد'};return titles[ui.page]||'ImpactMood'}
 function render(){let root=$('#app');const l=lvl(),unread=db.notices.filter(n=>!n.read).length;
 root.innerHTML=`<div class="app-layout">
 <aside class="sidebar"><div class="brand"><img src="./assets/impact-icon.png" alt="ImpactMood"><div><div class="brand-name">ImpactMood</div><small>Together. Greater Impact.</small></div></div><div class="nav-links">${navHtml()}</div><div class="sidebar-end"><div class="side-card"><b>أثر صغير، تغيير كبير</b>استمر في المساهمة، ووثّق ساعاتك، وتقدّم كل يوم.</div><p style="text-align:center"><span class="demo-note">⚠️ نسخة تجريبية محلية</span></p><select class="role-switch" id="role" aria-label="تبديل الدور التجريبي"><option value="volunteer" ${db.settings.role==='volunteer'?'selected':''}>🙋 عرض المتطوع</option><option value="admin" ${db.settings.role==='admin'?'selected':''}>🏢 عرض مسؤول المؤسسة</option></select></div></aside>
