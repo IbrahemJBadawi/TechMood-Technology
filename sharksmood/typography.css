@@ -1,0 +1,28 @@
+/* TechMood shared typography — GrowthMood and CodeMood inspired. */
+:root{--sm-ar:"Cairo","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;--sm-ar-body:"IBM Plex Sans Arabic","Cairo",Tahoma,Arial,sans-serif;--sm-en:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--sm-ui:var(--sm-ar);--sm-reading:var(--sm-ar-body)}
+html[lang="en"]{--sm-ui:var(--sm-en);--sm-reading:var(--sm-en)}
+html{font-family:var(--sm-ui);font-synthesis:none;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+body{font-family:var(--sm-ui);font-size:14px;font-weight:500;line-height:1.8;letter-spacing:normal}
+button,input,textarea,select{font-family:var(--sm-ui);font-size:inherit}
+h1,h2,h3,h4,.nav button,.journey b{font-family:var(--sm-ui);font-weight:800;letter-spacing:normal}
+.hero h1{font-weight:800;line-height:1.38;letter-spacing:normal}
+.hero p,.card p,.notice,.empty,.needs,.modal p,.modal textarea{font-family:var(--sm-reading);font-weight:400;line-height:1.85;letter-spacing:normal}
+.hero p{font-size:16px}.card p{font-size:14px}.notice{font-size:13px}.needs{font-size:13px}
+.nav button,.btn,.tag,.journey b,label,.bottom button,.sitefoot a{font-weight:700}
+.btn{font-size:13px;line-height:1.65}.nav button{font-size:14px;line-height:1.7}.tag{font-size:11px}
+.top h2,.sectionhead h2{font-weight:800;line-height:1.55}
+.stat strong{font-family:var(--sm-en);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25;letter-spacing:-.6px}
+.stat small{font-family:var(--sm-ui);font-weight:600;line-height:1.65}
+.eyebrow,.hero-chip,.sidefoot,.journey-num{font-family:var(--sm-en);font-weight:700}
+html[lang="en"] .hero h1{letter-spacing:-1.6px;line-height:1.16}
+html[lang="en"] h2,html[lang="en"] h3{letter-spacing:-.45px}
+html[lang="en"] .hero p,html[lang="en"] .card p{line-height:1.7}
+html[lang="ar"] .startup-title h3,html[lang="ar"] .brand-kit h3{unicode-bidi:plaintext}
+input,select,textarea{font-weight:500;line-height:1.65}
+textarea{font-family:var(--sm-reading)}
+.brand-kit{font-family:var(--sm-en);line-height:1.7}
+.brand-kit h1{font-family:var(--sm-en);font-weight:800;letter-spacing:-1.6px}
+.brand-kit h2,.brand-kit h3{font-weight:750}
+.brand-kit button,.brand-kit a{font-weight:600}
+.brand-kit :lang(ar){font-family:var(--sm-ar)}
+@media(max-width:760px){body{font-size:14px}.hero h1{font-size:clamp(26px,7.8vw,35px);line-height:1.4}.hero p{font-size:14px;line-height:1.8}.card p{font-size:14px}.sectionhead h2{font-size:19px}.top h2{font-size:17px}.top .btn{font-size:12px}.bottom button{font-size:10px;line-height:1.5}.stat small{font-size:11px}.journey b{font-size:11px}.notice{font-size:12px}.tag{font-size:11px}input,select,textarea{font-size:16px}}
