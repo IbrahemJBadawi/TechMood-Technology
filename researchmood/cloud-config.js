@@ -1,0 +1,1 @@
+window.RM_CLOUD={"url":"https://yvtqacdsyejlpumylylc.supabase.co","key":"sb_publishable_UzF5XvObPGLUg5wOG6EkXA_3jSw8vLd"};
