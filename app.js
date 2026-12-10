@@ -32,7 +32,7 @@ function lineIcon(name,size=24){
  const content=ICON_PATHS[name]||ICON_PATHS.sparkles;
  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${content}</svg>`;
 }
-const PRODUCT_ICONS={mentormood:'layers',codemood:'code',growthmood:'graduation',sharkmood:'rocket',market:'shopping',aljamal:'store',storemood:'bag',paymood:'wallet',halaqati:'book',quranoasis:'bookcheck',healthmood:'heartpulse',peace:'building',impact:'heart'};
+const PRODUCT_ICONS={mentormood:'layers',codemood:'code',growthmood:'graduation',sharksmood:'rocket',academy:'graduation',englishmood:'book',researchmood:'bookcheck',focuspup:'bell',publishermood:'panels',autopublisher:'repeat',market:'shopping',aljamal:'store',storemood:'bag',paymood:'wallet',halaqati:'book',quranoasis:'bookcheck',healthmood:'heartpulse',peace:'building',impact:'heart'};
 const SERVICE_ICONS=['sparkles','code','repeat','chart','panels','graduation','rocket','message'];
 const ORBIT_ICONS=['sparkles','code','bag','graduation','chart','heart'];
 function enhanceStaticIcons(){
@@ -49,19 +49,234 @@ function enhanceStaticIcons(){
 
 /* TechMood Technology — no external JS dependencies, no back-end claims. */
 const PRODUCTS = [
- {id:'mentormood',group:'education',icon:'✦',color:'blue',url:'https://mentormood.vercel.app',ar:'MentorMood',en:'MentorMood',arDesc:'منصة للتعلّم والتوجيه المهني وربط المهارات بالمشاريع والفرص.',enDesc:'A learning and professional mentoring platform connecting skills, projects and opportunities.'},
- {id:'codemood',group:'education',icon:'⌘',color:'violet',alias:'CodeMood',url:'https://codemood.vercel.app',ar:'CodeMood',en:'CodeMood',arDesc:'مساحة لتعلّم البرمجة والذكاء الاصطناعي والتطبيق العملي.',enDesc:'A practical space for coding, artificial intelligence and real projects.'},
- {id:'growthmood',group:'education',icon:'↗',color:'cyan',alias:'GrowthMood',url:'https://growthmood.vercel.app',ar:'GrowthMood',en:'GrowthMood',arDesc:'حلول لإدارة التدريب والبرامج التعليمية وتطوير التجربة داخل المراكز.',enDesc:'Tools for managing learning programs and training-centre experiences.'},
- {id:'sharkmood',group:'business',icon:'◈',color:'cyan',alias:'SharkMood',url:'https://sharkmood.vercel.app',ar:'SharkMood',en:'SharkMood',arDesc:'حاضنة أعمال رقمية لدراسة الأفكار ونماذج الأعمال والسوق والجدوى.',enDesc:'A digital venture incubator for idea validation, business models and feasibility.'},
- {id:'market',group:'commerce',icon:'▦',color:'green',alias:'Gaza Online Market',url:'https://capital-digital-market.vercel.app',ar:'سوق العاصمة الرقمي',en:'Capital Digital Market',arDesc:'سوق رقمي يربط متاجر المنطقة الوسطى بالعملاء وخدمات التوصيل.',enDesc:'A local marketplace connecting central Gaza shops, shoppers and delivery.'},
- {id:'aljamal',group:'commerce',icon:'◇',color:'orange',alias:'AlJamal Store',url:'https://aljamalstore.vercel.app',ar:'متجر الجمال',en:'AlJamal Store',arDesc:'واجهة تجارة إلكترونية لعرض المنتجات وإدارة تجربة التسوق.',enDesc:'An e-commerce storefront and a digital shopping experience.'},
- {id:'storemood',group:'commerce',icon:'▣',color:'violet',alias:'StoreMood',url:'https://storemood.vercel.app',ar:'StoreMood',en:'StoreMood',arDesc:'متجر للخدمات الرقمية والأدوات والاشتراكات المرتبطة بالمنظومة.',enDesc:'A planned home for digital services, tools and subscriptions.'},
- {id:'paymood',group:'finance',icon:'◎',color:'cyan',alias:'PayMood',url:'https://paymood.vercel.app',ar:'PayMood',en:'PayMood',arDesc:'تصور لخدمات الدفع والمعاملات الرقمية عند توفر المتطلبات التشغيلية والتنظيمية.',enDesc:'A proposed payments layer, subject to operational and regulatory readiness.'},
- {id:'halaqati',group:'faith',icon:'۞',color:'green',alias:'Halaqati',url:'https://halaqati.vercel.app',ar:'حلقتي',en:'Halaqati',arDesc:'إدارة حلقات تحفيظ القرآن ومتابعة الطلاب والحضور والإنجاز.',enDesc:'Quran memorisation circle management, attendance and student progress.'},
- {id:'quranoasis',group:'faith',icon:'☼',color:'green',alias:'Wahat Al Quran',url:'https://quranoasis.vercel.app',ar:'واحة القرآن',en:'Quran Oasis',arDesc:'تجربة رقمية متخصصة لخدمة تعلم القرآن الكريم ومتابعة الرحلة التعليمية.',enDesc:'A specialised digital experience for Quran learning and progress.'},
- {id:'healthmood',group:'impact',icon:'✚',color:'rose',alias:'HealthMood',url:'https://healthmood.vercel.app',ar:'HealthMood',en:'HealthMood',arDesc:'تصور لخدمات صحية رقمية تراعي خصوصية المعلومات وسلامة المستخدم.',enDesc:'A digital-health concept emphasising privacy and user safety.'},
- {id:'peace',group:'impact',icon:'⌂',color:'orange',alias:'Peace Council',url:'https://peace-council-gaza.vercel.app',ar:'مجلس السلام',en:'Peace Council',arDesc:'مفهوم رقمي لمحاكاة التخطيط وإعادة الإعمار والمشاركة المجتمعية في غزة.',enDesc:'A concept for simulating planning, reconstruction and community participation in Gaza.'},
- {id:'impact',group:'impact',icon:'✳',color:'violet',alias:'ImpactMood',url:'https://impactmood.vercel.app',ar:'ImpactMood',en:'ImpactMood',arDesc:'توثيق المبادرات وقياس أثر المشاريع المجتمعية والتنموية.',enDesc:'Document initiatives and measure community and development impact.'}
+  {
+    "id": "mentormood",
+    "group": "education",
+    "icon": "✦",
+    "color": "blue",
+    "alias": "MentorMood",
+    "url": "https://mentormood.vercel.app",
+    "ar": "MentorMood",
+    "en": "MentorMood",
+    "arDesc": "منصة للتعلّم والإرشاد المهني وربط المهارات بالمشاريع والفرص.",
+    "enDesc": "Learning and professional mentoring, connecting skills with projects and opportunities."
+  },
+  {
+    "id": "academy",
+    "group": "education",
+    "icon": "✧",
+    "color": "blue",
+    "alias": "TechMood Academy",
+    "url": "https://techmood-academy.vercel.app",
+    "ar": "TechMood Academy",
+    "en": "TechMood Academy",
+    "arDesc": "أكاديمية تفاعلية للدورات والأنشطة والجلسات والتعلّم التطبيقي.",
+    "enDesc": "Interactive academy for courses, activities, sessions and applied learning."
+  },
+  {
+    "id": "englishmood",
+    "group": "education",
+    "icon": "◇",
+    "color": "cyan",
+    "alias": "EnglishMood",
+    "url": "https://englishmood.vercel.app",
+    "ar": "EnglishMood",
+    "en": "EnglishMood",
+    "arDesc": "مساحة لتعلّم الإنجليزية والتحضير لاختبار Duolingo مع تقدم محفوظ محليًا.",
+    "enDesc": "Offline-first English learning and Duolingo Test preparation with local progress."
+  },
+  {
+    "id": "researchmood",
+    "group": "education",
+    "icon": "▦",
+    "color": "violet",
+    "alias": "ResearchMood",
+    "url": "https://researchmood.vercel.app",
+    "ar": "ResearchMood",
+    "en": "ResearchMood",
+    "arDesc": "استكشاف الأبحاث والنشرات العلمية وتنظيم المكتبة الأكاديمية.",
+    "enDesc": "Discover scholarly research and digests, and organize an academic library."
+  },
+  {
+    "id": "codemood",
+    "group": "education",
+    "icon": "⌘",
+    "color": "violet",
+    "alias": "CodeMood",
+    "url": "https://codemood.vercel.app",
+    "ar": "CodeMood",
+    "en": "CodeMood",
+    "arDesc": "مساحة لتعلّم البرمجة والذكاء الاصطناعي والتطبيق العملي.",
+    "enDesc": "A practical space for coding, artificial intelligence and real projects."
+  },
+  {
+    "id": "growthmood",
+    "group": "education",
+    "icon": "↗",
+    "color": "cyan",
+    "alias": "GrowthMood",
+    "url": "https://growthmood.vercel.app",
+    "ar": "GrowthMood",
+    "en": "GrowthMood",
+    "arDesc": "حلول لإدارة التدريب والبرامج التعليمية وتطوير تجربة المراكز.",
+    "enDesc": "Tools for managing training programs and learning centres."
+  },
+  {
+    "id": "focuspup",
+    "group": "education",
+    "icon": "◉",
+    "color": "orange",
+    "alias": "FocusPup",
+    "url": "https://focuspup-virid.vercel.app",
+    "ar": "FocusPup",
+    "en": "FocusPup",
+    "arDesc": "تجربة لتحسين التركيز وتنظيم جلسات الإنجاز بأسلوب تفاعلي.",
+    "enDesc": "An interactive focus and productivity experience for structured work sessions."
+  },
+  {
+    "id": "sharksmood",
+    "group": "business",
+    "icon": "◈",
+    "color": "cyan",
+    "alias": "SharksMood",
+    "url": "https://sharksmood.vercel.app",
+    "ar": "SharksMood",
+    "en": "SharksMood",
+    "arDesc": "مساحة للمؤسسين والشركات الناشئة لتطوير الأفكار والعرض والتواصل.",
+    "enDesc": "A founder and startup workspace for ideas, pitches and connections."
+  },
+  {
+    "id": "publishermood",
+    "group": "business",
+    "icon": "▣",
+    "color": "violet",
+    "alias": "PublisherMood",
+    "url": "https://publishermood.vercel.app",
+    "ar": "PublisherMood",
+    "en": "PublisherMood",
+    "arDesc": "إنشاء المحتوى وإدارة الهوية التحريرية وتحضير وجدولة المنشورات.",
+    "enDesc": "Editorial planning, content drafting and publishing schedules."
+  },
+  {
+    "id": "autopublisher",
+    "group": "business",
+    "icon": "↻",
+    "color": "cyan",
+    "alias": "AutoPublisher",
+    "url": "https://techmood-autopublisher.vercel.app",
+    "ar": "AutoPublisher",
+    "en": "AutoPublisher",
+    "arDesc": "مساحة متخصصة للمسودات وجدولة النشر ومتابعة سجل المحتوى.",
+    "enDesc": "A dedicated workspace for drafts, publishing schedules and activity history."
+  },
+  {
+    "id": "market",
+    "group": "commerce",
+    "icon": "▦",
+    "color": "green",
+    "alias": "Capital Digital Market",
+    "url": "https://capital-digital-market.vercel.app",
+    "ar": "سوق العاصمة الرقمي",
+    "en": "Capital Digital Market",
+    "arDesc": "نموذج سوق رقمي محلي للمتاجر والمنتجات والتوصيل في المنطقة الوسطى.",
+    "enDesc": "A local marketplace concept for central Gaza stores, products and delivery."
+  },
+  {
+    "id": "aljamal",
+    "group": "commerce",
+    "icon": "◇",
+    "color": "orange",
+    "alias": "AlJamal Store",
+    "url": "https://aljamalstore.vercel.app",
+    "ar": "متجر الجمال",
+    "en": "AlJamal Store",
+    "arDesc": "واجهة تجارة إلكترونية لعرض المنتجات وتجربة التسوق.",
+    "enDesc": "An e-commerce storefront and digital shopping experience."
+  },
+  {
+    "id": "storemood",
+    "group": "commerce",
+    "icon": "▣",
+    "color": "violet",
+    "alias": "StoreMood",
+    "url": "https://storemood.vercel.app",
+    "ar": "StoreMood",
+    "en": "StoreMood",
+    "arDesc": "متجر للخدمات الرقمية والأدوات والاشتراكات المرتبطة بالمنظومة.",
+    "enDesc": "A planned home for digital services, tools and subscriptions."
+  },
+  {
+    "id": "paymood",
+    "group": "finance",
+    "icon": "◎",
+    "color": "cyan",
+    "alias": "PayMood",
+    "url": "https://paymood.vercel.app",
+    "ar": "PayMood",
+    "en": "PayMood",
+    "arDesc": "تصور لخدمات الدفع الرقمية يخضع لمتطلبات التشغيل والتنظيم.",
+    "enDesc": "A payments concept subject to operational and regulatory readiness."
+  },
+  {
+    "id": "halaqati",
+    "group": "faith",
+    "icon": "۞",
+    "color": "green",
+    "alias": "Halaqati",
+    "url": "https://halaqati.vercel.app",
+    "ar": "حلقتي",
+    "en": "Halaqati",
+    "arDesc": "إدارة حلقات تحفيظ القرآن ومتابعة الطلاب والحضور والإنجاز.",
+    "enDesc": "Quran memorisation circle management, attendance and student progress."
+  },
+  {
+    "id": "quranoasis",
+    "group": "faith",
+    "icon": "☼",
+    "color": "green",
+    "alias": "Wahat Al Quran",
+    "url": "https://quranoasis.vercel.app",
+    "ar": "واحة القرآن",
+    "en": "Quran Oasis",
+    "arDesc": "تجربة رقمية لخدمة تعلّم القرآن ومتابعة الرحلة التعليمية.",
+    "enDesc": "A digital experience for Quran learning and progress."
+  },
+  {
+    "id": "healthmood",
+    "group": "impact",
+    "icon": "✚",
+    "color": "rose",
+    "alias": "HealthMood",
+    "url": "https://healthmood.vercel.app",
+    "ar": "HealthMood",
+    "en": "HealthMood",
+    "arDesc": "تصور لخدمات صحية رقمية تراعي الخصوصية وسلامة المستخدم.",
+    "enDesc": "A digital-health concept emphasizing privacy and user safety."
+  },
+  {
+    "id": "peace",
+    "group": "impact",
+    "icon": "⌂",
+    "color": "orange",
+    "alias": "Peace Council",
+    "url": "https://peace-council-gaza.vercel.app",
+    "ar": "مجلس السلام",
+    "en": "Peace Council",
+    "arDesc": "تصور رقمي لمحاكاة التخطيط وإعادة الإعمار والمشاركة المجتمعية في غزة.",
+    "enDesc": "A concept for simulating planning, reconstruction and community participation in Gaza."
+  },
+  {
+    "id": "impact",
+    "group": "impact",
+    "icon": "✳",
+    "color": "violet",
+    "alias": "ImpactMood",
+    "url": "https://impactmood.vercel.app",
+    "ar": "ImpactMood",
+    "en": "ImpactMood",
+    "arDesc": "توثيق المبادرات وقياس أثر المشاريع المجتمعية والتنموية.",
+    "enDesc": "Document initiatives and measure community and development impact."
+  }
 ];
 const SERVICE_ITEMS = [
  {icon:'✺',ar:'الذكاء الاصطناعي والأتمتة',en:'AI & Automation',arDesc:'حلول ذكية تقلّل الأعمال المتكررة وتفتح فرصًا جديدة.',enDesc:'Smarter workflows that reduce repetitive work and create opportunities.'},
@@ -75,21 +290,21 @@ const SERVICE_ITEMS = [
 ];
 const TEXT = {
  ar:{
- skip:'تخطَّ إلى المحتوى',navServices:'الخدمات',navProducts:'المنتجات',navCore:'المنظومة',navAbout:'الشركة',navContact:'تواصل',startProject:'ابدأ مشروعًا',heroEyebrow:'AI-POWERED TECHNOLOGY ECOSYSTEM',heroTitle:'نحوّل الأفكار إلى <em>حلول رقمية ذكية</em> تعمل فعلاً',heroDescription:'TechMood Technology شركة تقنية فلسطينية تطوّر وتدير منظومة منتجات رقمية مستقلة تتكامل بذكاء، من التعليم وتنمية المهارات إلى الأعمال والتجارة والخدمات.',exploreProducts:'اكتشف منتجاتنا',exploreServices:'استكشف خدماتنا',palestine:'فلسطين',bilingual:'العربية والإنجليزية',independentProducts:'منتجات مستقلة، رؤية واحدة',orbitAi:'الذكاء الاصطناعي',orbitDev:'البرمجيات',orbitBusiness:'الأعمال الرقمية',orbitLearn:'التعلم والمهارات',orbitData:'البيانات',orbitImpact:'الأثر المجتمعي',statProducts:'منتجًا ومنصة',statSectors:'قطاعات رئيسية',statEcosystem:'منظومة مترابطة',motto:'One Ecosystem. Many Possibilities.',servicesKicker:'WHAT WE DO',servicesTitle:'مجالات عملنا',servicesIntro:'خبرات تقنية متكاملة، من الفكرة الأولى إلى بناء منتج رقمي قابل للنمو.',discussProject:'ناقش مشروعك ↗',productsKicker:'OUR VENTURES',productsTitle:'منتجاتنا ومشاريعنا',productsIntro:'ثلاثة عشر منتجًا مستقلًا، لكل منها وظيفة وجمهور، وتجمعها رؤية واحدة.',productUnit:'منتجًا',noResults:'لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.',availabilityNote:'روابط زيارة المنتجات مأخوذة من نطاقات Vercel المرتبطة بالمشاريع. قد تكون بعض عمليات النشر قيد الإصلاح؛ ووجود الرابط لا يعني اكتمال وظائف المنتج أو توفره دون انقطاع.',coreKicker:'SMARTLY CONNECTED',coreTitle:'مستقلّة في عملها.<br><em>متكاملة في رؤيتها.</em>',coreIntro:'لسنا بصدد جمع المنتجات في تطبيق واحد. كل منصة تحتفظ بميزاتها وبياناتها وصلاحياتها، فيما توفر TechMood Core الخدمات المشتركة عند الحاجة.',coreOne:'منتجات مستقلة ومستودعات منفصلة',coreTwo:'تجربة انتقال سلسة وروابط واضحة',coreThree:'تكاملات تدريجية، وليست وعودًا مطبقة',partnership:'ناقش فرصة شراكة',sharedServices:'خدمات مشتركة حسب الحاجة',identity:'الهوية والحسابات',aiLayer:'طبقة ذكاء مشتركة',notifications:'الإشعارات',integrations:'التكامل بين المنصات',coreDisclaimer:'هذه خريطة معمارية مقترحة؛ لا تعني أن كل خدمة متاحة حاليًا.',aboutKicker:'THE COMPANY',aboutTitle:'نبني تقنية تخدم <em>الإنسان والفكرة.</em>',aboutText:'TechMood Technology هي الشركة الأم للمنتجات التي ننشئها ونديرها. نركز على حلول عملية في التعليم، وتطوير البرمجيات، والتجارة الرقمية، والخدمات المتخصصة، ونسعى لبناء منتجات قابلة للتوسع دون التضحية بهويتها المستقلة.',value1:'✧ تصميم يضع المستخدم أولًا',value2:'✧ تقنية قابلة للتطوير',value3:'✧ أثر اقتصادي ومجتمعي',contactKicker:'LET’S BUILD SOMETHING',contactTitle:'لديك فكرة تستحق أن تتحوّل إلى واقع؟',contactText:'احكِ لنا عن مشروعك أو شراكتك، ولنبدأ من الهدف الحقيقي.',emailUs:'راسلنا عبر البريد',viewGithub:'استعرض مستودع الشركة ↗',footerDescription:'من فلسطين إلى العالم. منتجات مستقلة تجمعها رؤية تقنية واحدة.',rights:'جميع الحقوق محفوظة.',home:'الرئيسية',filters:{all:'الكل',education:'التعليم والمهارات',commerce:'التجارة',finance:'المدفوعات',faith:'القرآن',impact:'الصحة والأثر'},search:'ابحث عن منتج...',details:'التفاصيل',visit:'زيارة المنتج ↗',linked:'رابط منشور',catalog:'ضمن المنظومة',more:'اكتشف المزيد ↗',close:'إغلاق',noLink:'هذا المنتج ضمن خارطة المنظومة، ولم يُتحقق من رابط مستقل له بعد.',serviceMore:'تواصل معنا ↗',productFrom:'ضمن منتجات TechMood Technology'},
+ skip:'تخطَّ إلى المحتوى',navServices:'الخدمات',navProducts:'المنتجات',navCore:'المنظومة',navAbout:'الشركة',navContact:'تواصل',startProject:'ابدأ مشروعًا',heroEyebrow:'AI-POWERED TECHNOLOGY ECOSYSTEM',heroTitle:'نحوّل الأفكار إلى <em>حلول رقمية ذكية</em> تعمل فعلاً',heroDescription:'TechMood Technology شركة تقنية فلسطينية تطوّر وتدير منظومة منتجات رقمية مستقلة تتكامل بذكاء، من التعليم وتنمية المهارات إلى الأعمال والتجارة والخدمات.',exploreProducts:'اكتشف منتجاتنا',exploreServices:'استكشف خدماتنا',palestine:'فلسطين',bilingual:'العربية والإنجليزية',independentProducts:'منتجات مستقلة، رؤية واحدة',orbitAi:'الذكاء الاصطناعي',orbitDev:'البرمجيات',orbitBusiness:'الأعمال الرقمية',orbitLearn:'التعلم والمهارات',orbitData:'البيانات',orbitImpact:'الأثر المجتمعي',statProducts:'منتجًا ومنصة',statSectors:'قطاعات رئيسية',statEcosystem:'منظومة مترابطة',motto:'One Ecosystem. Many Possibilities.',servicesKicker:'WHAT WE DO',servicesTitle:'مجالات عملنا',servicesIntro:'خبرات تقنية متكاملة، من الفكرة الأولى إلى بناء منتج رقمي قابل للنمو.',discussProject:'ناقش مشروعك ↗',productsKicker:'OUR VENTURES',productsTitle:'منتجاتنا ومشاريعنا',productsIntro:'تسعة عشر منتجًا مستقلًا، لكل منها وظيفة وجمهور، وتجمعها رؤية واحدة.',productUnit:'منتجًا',noResults:'لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.',availabilityNote:'روابط زيارة المنتجات مأخوذة من نطاقات Vercel المرتبطة بالمشاريع. قد تكون بعض عمليات النشر قيد الإصلاح؛ ووجود الرابط لا يعني اكتمال وظائف المنتج أو توفره دون انقطاع.',coreKicker:'SMARTLY CONNECTED',coreTitle:'مستقلّة في عملها.<br><em>متكاملة في رؤيتها.</em>',coreIntro:'لسنا بصدد جمع المنتجات في تطبيق واحد. كل منصة تحتفظ بميزاتها وبياناتها وصلاحياتها، فيما توفر TechMood Core الخدمات المشتركة عند الحاجة.',coreOne:'منتجات مستقلة ومستودعات منفصلة',coreTwo:'تجربة انتقال سلسة وروابط واضحة',coreThree:'تكاملات تدريجية، وليست وعودًا مطبقة',partnership:'ناقش فرصة شراكة',sharedServices:'خدمات مشتركة حسب الحاجة',identity:'الهوية والحسابات',aiLayer:'طبقة ذكاء مشتركة',notifications:'الإشعارات',integrations:'التكامل بين المنصات',coreDisclaimer:'هذه خريطة معمارية مقترحة؛ لا تعني أن كل خدمة متاحة حاليًا.',aboutKicker:'THE COMPANY',aboutTitle:'نبني تقنية تخدم <em>الإنسان والفكرة.</em>',aboutText:'TechMood Technology هي الشركة الأم للمنتجات التي ننشئها ونديرها. نركز على حلول عملية في التعليم، وتطوير البرمجيات، والتجارة الرقمية، والخدمات المتخصصة، ونسعى لبناء منتجات قابلة للتوسع دون التضحية بهويتها المستقلة.',value1:'✧ تصميم يضع المستخدم أولًا',value2:'✧ تقنية قابلة للتطوير',value3:'✧ أثر اقتصادي ومجتمعي',contactKicker:'LET’S BUILD SOMETHING',contactTitle:'لديك فكرة تستحق أن تتحوّل إلى واقع؟',contactText:'احكِ لنا عن مشروعك أو شراكتك، ولنبدأ من الهدف الحقيقي.',emailUs:'راسلنا عبر البريد',viewGithub:'استعرض مستودع الشركة ↗',footerDescription:'من فلسطين إلى العالم. منتجات مستقلة تجمعها رؤية تقنية واحدة.',rights:'جميع الحقوق محفوظة.',home:'الرئيسية',filters:{all:'الكل',education:'التعليم والمهارات',commerce:'التجارة',finance:'المدفوعات',faith:'القرآن',impact:'الصحة والأثر'},search:'ابحث عن منتج...',details:'التفاصيل',visit:'زيارة المنتج ↗',linked:'رابط منشور',catalog:'ضمن المنظومة',more:'اكتشف المزيد ↗',close:'إغلاق',noLink:'هذا المنتج ضمن خارطة المنظومة، ولم يُتحقق من رابط مستقل له بعد.',serviceMore:'تواصل معنا ↗',productFrom:'ضمن منتجات TechMood Technology'},
  en:{
- skip:'Skip to content',navServices:'Services',navProducts:'Ventures',navCore:'Ecosystem',navAbout:'Company',navContact:'Contact',startProject:'Start a project',heroEyebrow:'AI-POWERED TECHNOLOGY ECOSYSTEM',heroTitle:'We turn ideas into <em>intelligent digital solutions</em> that work.',heroDescription:'TechMood Technology is a Palestinian technology company building independent digital products that connect through a shared vision — from learning and skills to business, commerce and services.',exploreProducts:'Discover our ventures',exploreServices:'Explore our services',palestine:'Palestine',bilingual:'Arabic & English',independentProducts:'Independent products, one vision',orbitAi:'Artificial Intelligence',orbitDev:'Software',orbitBusiness:'Digital Commerce',orbitLearn:'Learning & Skills',orbitData:'Data',orbitImpact:'Social Impact',statProducts:'Products & platforms',statSectors:'Core sectors',statEcosystem:'Connected ecosystem',motto:'One Ecosystem. Many Possibilities.',servicesKicker:'WHAT WE DO',servicesTitle:'Our expertise',servicesIntro:'Connected technology capabilities, from the first idea to a product that can grow.',discussProject:'Discuss your project ↗',productsKicker:'OUR VENTURES',productsTitle:'Products & ventures',productsIntro:'Thirteen independent products, each with its own audience and purpose, connected by one vision.',productUnit:'ventures',noResults:'No matching results. Try a different search.',availabilityNote:'Visit links point to project domains listed in Vercel. Some deployments may need fixes; a listed URL does not guarantee uptime or completed features.',coreKicker:'SMARTLY CONNECTED',coreTitle:'Independent in operation.<br><em>Connected by design.</em>',coreIntro:'We are not combining every product into one app. Each platform keeps its own features, data and permissions; TechMood Core provides shared services where they are genuinely useful.',coreOne:'Independent products and repositories',coreTwo:'Clear links and smooth navigation',coreThree:'Gradual integrations — not assumed functionality',partnership:'Explore a partnership',sharedServices:'Shared services when needed',identity:'Accounts and identity',aiLayer:'Shared AI layer',notifications:'Notifications',integrations:'Cross-product integrations',coreDisclaimer:'This is a proposed architecture, not a claim that every integration is live.',aboutKicker:'THE COMPANY',aboutTitle:'Technology that serves <em>people and ideas.</em>',aboutText:'TechMood Technology is the parent company behind the products we build and manage. Our focus is practical solutions for education, software, digital commerce and specialised services. Each product can grow while keeping its own identity.',value1:'✧ People-first design',value2:'✧ Technology built to scale',value3:'✧ Economic and social impact',contactKicker:'LET’S BUILD SOMETHING',contactTitle:'Have an idea worth making real?',contactText:'Tell us about your venture or partnership. We can start with the real goal.',emailUs:'Send us an email',viewGithub:'Browse our company repository ↗',footerDescription:'From Palestine to the world. Independent products, one technology vision.',rights:'All rights reserved.',home:'Home',filters:{all:'All',education:'Learning',commerce:'Commerce',finance:'Payments',faith:'Quran',impact:'Health & Impact'},search:'Search products...',details:'Details',visit:'Visit product ↗',linked:'Published link',catalog:'In portfolio',more:'Learn more ↗',close:'Close',noLink:'This venture is included in the ecosystem roadmap; a separate public URL has not been verified yet.',serviceMore:'Contact us ↗',productFrom:'Part of TechMood Technology'}
+ skip:'Skip to content',navServices:'Services',navProducts:'Ventures',navCore:'Ecosystem',navAbout:'Company',navContact:'Contact',startProject:'Start a project',heroEyebrow:'AI-POWERED TECHNOLOGY ECOSYSTEM',heroTitle:'We turn ideas into <em>intelligent digital solutions</em> that work.',heroDescription:'TechMood Technology is a Palestinian technology company building independent digital products that connect through a shared vision — from learning and skills to business, commerce and services.',exploreProducts:'Discover our ventures',exploreServices:'Explore our services',palestine:'Palestine',bilingual:'Arabic & English',independentProducts:'Independent products, one vision',orbitAi:'Artificial Intelligence',orbitDev:'Software',orbitBusiness:'Digital Commerce',orbitLearn:'Learning & Skills',orbitData:'Data',orbitImpact:'Social Impact',statProducts:'Products & platforms',statSectors:'Core sectors',statEcosystem:'Connected ecosystem',motto:'One Ecosystem. Many Possibilities.',servicesKicker:'WHAT WE DO',servicesTitle:'Our expertise',servicesIntro:'Connected technology capabilities, from the first idea to a product that can grow.',discussProject:'Discuss your project ↗',productsKicker:'OUR VENTURES',productsTitle:'Products & ventures',productsIntro:'Nineteen independent products, each with its own audience and purpose, connected by one vision.',productUnit:'ventures',noResults:'No matching results. Try a different search.',availabilityNote:'Visit links point to project domains listed in Vercel. Some deployments may need fixes; a listed URL does not guarantee uptime or completed features.',coreKicker:'SMARTLY CONNECTED',coreTitle:'Independent in operation.<br><em>Connected by design.</em>',coreIntro:'We are not combining every product into one app. Each platform keeps its own features, data and permissions; TechMood Core provides shared services where they are genuinely useful.',coreOne:'Independent products and repositories',coreTwo:'Clear links and smooth navigation',coreThree:'Gradual integrations — not assumed functionality',partnership:'Explore a partnership',sharedServices:'Shared services when needed',identity:'Accounts and identity',aiLayer:'Shared AI layer',notifications:'Notifications',integrations:'Cross-product integrations',coreDisclaimer:'This is a proposed architecture, not a claim that every integration is live.',aboutKicker:'THE COMPANY',aboutTitle:'Technology that serves <em>people and ideas.</em>',aboutText:'TechMood Technology is the parent company behind the products we build and manage. Our focus is practical solutions for education, software, digital commerce and specialised services. Each product can grow while keeping its own identity.',value1:'✧ People-first design',value2:'✧ Technology built to scale',value3:'✧ Economic and social impact',contactKicker:'LET’S BUILD SOMETHING',contactTitle:'Have an idea worth making real?',contactText:'Tell us about your venture or partnership. We can start with the real goal.',emailUs:'Send us an email',viewGithub:'Browse our company repository ↗',footerDescription:'From Palestine to the world. Independent products, one technology vision.',rights:'All rights reserved.',home:'Home',filters:{all:'All',education:'Learning',commerce:'Commerce',finance:'Payments',faith:'Quran',impact:'Health & Impact'},search:'Search products...',details:'Details',visit:'Visit product ↗',linked:'Published link',catalog:'In portfolio',more:'Learn more ↗',close:'Close',noLink:'This venture is included in the ecosystem roadmap; a separate public URL has not been verified yet.',serviceMore:'Contact us ↗',productFrom:'Part of TechMood Technology'}
 };
 Object.assign(TEXT.ar, {
  navFounder:'المؤسس',founderKicker:'FOUNDER',founderName:'إبراهيم ج. بدوي',
  founderIntro:'مؤسس TechMood Technology، ومتخصص في نظم المعلومات الإدارية وتطوير المنتجات الرقمية. يقود رؤية بناء منصات مستقلة تخدم التعليم وريادة الأعمال والمجتمع.',
- founderPortfolio:'الموقع المهني للمؤسس ↗',founderNote:'الموقع الشخصي صفحة تعريفية بالمؤسس، وليس منتجًا مستقلاً ضمن قائمة منصات TechMood.',
- productsIntro:'ثلاثة عشر منتجًا ضمن منظومة TechMood Technology، لكل منها وظيفة وجمهور.'
+ founderMemorial:'موقع ذكرى جمال بدوي ↗',founderPortfolio:'الموقع المهني للمؤسس ↗',founderNote:'الموقع الشخصي صفحة تعريفية بالمؤسس، وليس منتجًا مستقلاً ضمن قائمة منصات TechMood.',
+ productsIntro:'تسعة عشر منتجًا ضمن منظومة TechMood Technology، لكل منها وظيفة وجمهور.'
 });
 Object.assign(TEXT.en, {
  navFounder:'Founder',founderKicker:'FOUNDER',founderName:'Ibrahem J. Badawi',
  founderIntro:'Founder of TechMood Technology, with a background in Management Information Systems and digital product development. He leads a vision of independent platforms serving education, entrepreneurship and communities.',
- founderPortfolio:'Founder portfolio ↗',founderNote:'This personal portfolio introduces the founder; it is not counted as a standalone TechMood product.',
- productsIntro:'Thirteen products within the TechMood Technology ecosystem, each serving a distinct audience and purpose.'
+ founderMemorial:'Jamal Badawi memorial ↗',founderPortfolio:'Founder portfolio ↗',founderNote:'This personal portfolio introduces the founder; it is not counted as a standalone TechMood product.',
+ productsIntro:'Nineteen products within the TechMood Technology ecosystem, each serving a distinct audience and purpose.'
 });
 TEXT.ar.filters.business='ريادة الأعمال';
 TEXT.en.filters.business='Entrepreneurship';
@@ -107,7 +322,7 @@ function renderFilters(){
 }
 function visibleProducts(){
  const query=$('productSearch').value.trim().toLocaleLowerCase();
- return PRODUCTS.filter(p=>(selectedGroup==='all'||p.group===selectedGroup) && (!query || [p.ar,p.en,p.alias,p.arDesc,p.enDesc].some(x=>x.toLocaleLowerCase().includes(query))));
+ return PRODUCTS.filter(p=>(selectedGroup==='all'||p.group===selectedGroup) && (!query || [p.ar,p.en,p.alias,p.arDesc,p.enDesc].some(x=>String(x ?? '').toLocaleLowerCase().includes(query))));
 }
 function renderProducts(){
  const matches=visibleProducts();
