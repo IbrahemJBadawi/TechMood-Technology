@@ -2,9 +2,9 @@
 
 **One Ecosystem. Many Possibilities. — منظومة واحدة، إمكانيات بلا حدود.**
 
-The corporate website for **TechMood Technology**, the parent company that develops an ecosystem of 12 independent digital products.
+The corporate website for **TechMood Technology**, the parent company that develops an ecosystem of 19 distinct digital products and platforms.
 
-موقع الشركة الأم **TechMood Technology** الذي يعرض منظومة 12 منتجًا رقميًا مستقلًا، مع روابطها ومجالات عمل الشركة.
+موقع الشركة الأم **TechMood Technology** الذي يعرض منظومة 19 منتجًا ومنصة رقمية، مع روابطها ومجالات عمل الشركة.
 
 ## Website / الموقع
 
@@ -15,23 +15,15 @@ Open `index.html` in a browser or serve the directory with any static web server
 **Features / المزايا**
 - Responsive Arabic (RTL) and English (LTR) experience.
 - Light and dark themes, with saved preferences.
-- Thirteen venture cards, search, sector filters, and accessible details.
+- Nineteen venture cards, search, sector filters, and accessible details.
 - Verified public website links only; no invented destinations or launch statuses.
 - Reused original brand mark from TechMood's public `techmood` repository.
 
 ## Product links / روابط المنتجات
 
-| Product | Verified published URL |
-| --- | --- |
-| MentorMood | https://mentormood.vercel.app |
-| Capital Digital Market (Gaza Online Market) | https://capital-digital-market.vercel.app |
-| AlJamal Store | https://aljamalstore.vercel.app |
-| Halaqati | https://halaqati.vercel.app |
-| Wahat Al Quran | https://quranoasis.vercel.app |
+The current **19-product list** and its verified public Vercel domains are maintained in [docs/PRODUCTS.md](docs/PRODUCTS.md). The official product is **MentorMood**, not the old “TechMood Platform” name. The former SharkMood domain is not counted separately from SharksMood.
 
-Other products are represented in the portfolio without unverified external links. A public link means a domain is configured; it does **not** guarantee the product is fully operational.
-
-الروابط المنشورة لا تعني بالضرورة جاهزية جميع خدمات المنتجات للتشغيل.
+The founder's portfolio and the Jamal Badawi memorial are linked from the company website but do not count as products. Published URLs and successful builds do not prove that all workflows are production-ready.
 
 ## Architecture / الهيكل
 
@@ -53,4 +45,4 @@ All changes were made on the separate branch `feat/corporate-website-2026`. This
 
 ## Maintenance
 
-Update the `PRODUCTS` collection in `app.js` to change a product description, add a verified external link, or adjust a category. Keep portfolio totals aligned with the current 13-product catalog. Avoid inserting secrets, personal user data, or unverified claims in this public repository.
+Update the `PRODUCTS` collection in `app.js` to change a product description, add a verified external link, or adjust a category. Keep portfolio totals aligned with the current 19-product catalog. Avoid inserting secrets, personal user data, or unverified claims in this public repository.
