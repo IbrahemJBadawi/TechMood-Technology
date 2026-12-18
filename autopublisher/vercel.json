@@ -34,15 +34,27 @@
   "crons": [
     {
       "path": "/api/cron-summer",
-      "schedule": "0 5 * * *"
+      "schedule": "0 7 * * 6"
+    },
+    {
+      "path": "/api/cron-summer",
+      "schedule": "0 13 * * 1"
+    },
+    {
+      "path": "/api/cron-summer",
+      "schedule": "0 17 * * 3"
     },
     {
       "path": "/api/cron-winter",
-      "schedule": "0 6 * * *"
+      "schedule": "0 8 * * 6"
     },
     {
-      "path": "/api/cron-catchup",
-      "schedule": "0 10 * * *"
+      "path": "/api/cron-winter",
+      "schedule": "0 14 * * 1"
+    },
+    {
+      "path": "/api/cron-winter",
+      "schedule": "0 18 * * 3"
     }
   ]
 }
