@@ -65,9 +65,12 @@ export async function scheduled(req,res){
   res.setHeader('Cache-Control','no-store');
   if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
   if(!E.CRON_SECRET||!match(req.headers.authorization,'Bearer '+E.CRON_SECRET))return res.status(401).json({error:'Unauthorized'});
-  const hour=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hebron',hour:'2-digit',hourCycle:'h23'}).format(new Date());
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Hebron',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  const weekday=parts.find(x=>x.type==='weekday')?.value;
+  const hour=Number(parts.find(x=>x.type==='hour')?.value);
+  const slots={Sat:10,Mon:16,Wed:20};
   const backup=req.url?.split('?')[0]?.endsWith('/cron-catchup');
-  if(backup?!['12','13'].includes(hour):hour!=='08')return res.status(200).json({notice:'Skipped outside scheduled local hour'});
-  try{const outcome=await publishDaily();console.info('AutoPublisher cron outcome',outcome.notice,outcome.messageId??'');return res.status(200).json(outcome);}
-  catch(e){console.warn('AutoPublisher cron failed',e.status||500,e.status?e.message:'Unexpected error');return res.status(e.status||500).json({error:e.status?e.message:'Daily publishing failed'});}
+  if(backup||slots[weekday]!==hour)return res.status(200).json({notice:'Skipped outside the approved Palestine publishing schedule'});
+  try{const outcome=await publishDaily();console.info('AutoPublisher cron outcome',weekday,hour,outcome.notice,outcome.messageId??'');return res.status(200).json(outcome);}
+  catch(e){console.warn('AutoPublisher cron failed',e.status||500,e.status?e.message:'Unexpected error');return res.status(e.status||500).json({error:e.status?e.message:'Scheduled publishing failed'});}
 }
